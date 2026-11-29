@@ -1,6 +1,6 @@
 # Adams Kitchen Restaurant Management System
 
-Group 18 - Group project (ICT243 Web Programming / ICT244 Systems Analysis).
+Group 18 - Group project (ICT 353 Web Programming / ICT 353 Systems Analysis).
 A small working system that digitises a restaurant: customers and waiters place orders,
 the kitchen sees a live queue, the cashier takes cash or mobile-money payment, and the
 manager manages the menu and views sales.
