@@ -1,0 +1,6 @@
+# Demo script (10 minutes)
+1. Login as manager (1 min)
+2. Customers / menu / tables (2 min)
+3. Reservation + SMS log (2 min)
+4. Order, items, payment, invoice (3 min)
+5. Reports + GitHub history and CI (2 min)
