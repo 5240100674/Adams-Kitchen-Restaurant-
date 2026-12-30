@@ -128,35 +128,38 @@ $current = basename($_SERVER['PHP_SELF']);
         <img src="logo.jpg" alt="image" width="40">
         <h2> Adams Kitchen</h2>
         <span>Bar & Lounge Management</span>
-        <span>ICT 241 | Group 8 | USTED</span>
+        <span>ICT 300G | Group 18 | USTED</span>
     </div>
     <nav>
-        <div class="nav-section">Main</div>
-        <?php if(role_can_access($_SESSION['user']['role'],'index.php')): ?><a href="index.php"       class="<?= $current=='index.php'?'active':'' ?>">🏠 Dashboard</a><?php endif; ?>
+    <?php $nav_role = $_SESSION['user']['role']; $nav_mgr = ($nav_role === 'Manager'); ?>
+    <div class="nav-section">Main</div>
+    <?php if(role_can_access($nav_role,'index.php')): ?><a href="index.php" class="<?= $current=='index.php'?'active':'' ?>">🏠 Dashboard</a><?php endif; ?>
 
-        <div class="nav-section">People</div>
-        <?php if(role_can_access($_SESSION['user']['role'],'customers.php')): ?><a href="customers.php"   class="<?= $current=='customers.php'?'active':'' ?>">👥 Customers</a><?php endif; ?>
-        <?php if(role_can_access($_SESSION['user']['role'],'employees.php')): ?><a href="employees.php"   class="<?= $current=='employees.php'?'active':'' ?>">👔 Employees</a><?php endif; ?>
+    <div class="nav-section">1 · Orders</div>
+    <?php if(role_can_access($nav_role,'orders.php')): ?><a href="orders.php" class="<?= ($current=='orders.php'||$current=='order_detail.php')?'active':'' ?>">🧾 Orders</a><?php endif; ?>
+    <?php if(role_can_access($nav_role,'tables.php')): ?><a href="tables.php" class="<?= $current=='tables.php'?'active':'' ?>">🪑 Tables</a><?php endif; ?>
+    <?php if(role_can_access($nav_role,'menu.php')): ?><a href="menu.php" class="<?= $current=='menu.php'?'active':'' ?>">📋 Menu Items</a><?php endif; ?>
 
-        <div class="nav-section">Operations</div>
-        <?php if(role_can_access($_SESSION['user']['role'],'reservations.php')): ?><a href="reservations.php" class="<?= $current=='reservations.php'?'active':'' ?>">📅 Reservations</a><?php endif; ?>
-        <?php if(role_can_access($_SESSION['user']['role'],'orders.php')): ?><a href="orders.php"       class="<?= $current=='orders.php'?'active':'' ?>">🧾 Orders</a><?php endif; ?>
-        <?php if(role_can_access($_SESSION['user']['role'],'tables.php')): ?><a href="tables.php"       class="<?= $current=='tables.php'?'active':'' ?>">🪑 Tables</a><?php endif; ?>
+    <div class="nav-section">2 · Customers</div>
+    <?php if(role_can_access($nav_role,'customers.php')): ?><a href="customers.php" class="<?= $current=='customers.php'?'active':'' ?>">👥 Customers</a><?php endif; ?>
+    <?php if(role_can_access($nav_role,'reservations.php')): ?><a href="reservations.php" class="<?= $current=='reservations.php'?'active':'' ?>">📅 Reservations</a><?php endif; ?>
 
-        <div class="nav-section">Menu</div>
-        <?php if(role_can_access($_SESSION['user']['role'],'menu.php')): ?><a href="menu.php"         class="<?= $current=='menu.php'?'active':'' ?>">📋 Menu Items</a><?php endif; ?>
+    <div class="nav-section">3 · Purchase</div>
+    <?php if(role_can_access($nav_role,'invoices.php')): ?><a href="invoices.php" class="<?= $current=='invoices.php'?'active':'' ?>">🧾 Invoices</a><?php endif; ?>
+    <?php if(role_can_access($nav_role,'payments.php')): ?><a href="payments.php" class="<?= $current=='payments.php'?'active':'' ?>">💳 Payments</a><?php endif; ?>
+    <?php if(role_can_access($nav_role,'reports.php')): ?><a href="reports.php" class="<?= $current=='reports.php'?'active':'' ?>">📊 Reports</a><?php endif; ?>
 
-        <div class="nav-section">Finance</div>
-        <?php if(role_can_access($_SESSION['user']['role'],'invoices.php')): ?><a href="invoices.php"     class="<?= $current=='invoices.php'?'active':'' ?>">🧾 Invoices</a><?php endif; ?>
-        <?php if(role_can_access($_SESSION['user']['role'],'payments.php')): ?><a href="payments.php"     class="<?= $current=='payments.php'?'active':'' ?>">💳 Payments</a><?php endif; ?>
-        <?php if(role_can_access($_SESSION['user']['role'],'reports.php')): ?><a href="reports.php" class="<?= $current=='reports.php'?'active':'' ?>">📊 Reports</a><?php endif; ?>
+    <?php if($nav_mgr): ?>
+    <div class="nav-section">4 · SMS Log</div>
+    <a href="sms_log.php" class="<?= $current=='sms_log.php'?'active':'' ?>">📱 SMS Log</a>
+    <?php endif; ?>
 
-        <?php if($_SESSION['user']['role']==='Manager'): ?>
-        <div class="nav-section">Admin</div>
-        <a href="sms_log.php" class="<?= $current=='sms_log.php'?'active':'' ?>">📱 SMS Log</a>
-        <a href="users.php" class="<?= $current=='users.php'?'active':'' ?>">🔑 User Accounts</a>
-        <?php endif; ?>
-    </nav>
+    <?php if($nav_mgr || role_can_access($nav_role,'employees.php')): ?>
+    <div class="nav-section">5 · Staff &amp; Access</div>
+    <?php if(role_can_access($nav_role,'employees.php')): ?><a href="employees.php" class="<?= $current=='employees.php'?'active':'' ?>">👔 Employees</a><?php endif; ?>
+    <?php if($nav_mgr): ?><a href="users.php" class="<?= $current=='users.php'?'active':'' ?>">🔑 User Accounts</a><?php endif; ?>
+    <?php endif; ?>
+</nav>
     <div style="padding:14px 18px;border-top:1px solid #9C3A00;font-size:12px;color:#FFCCAA;">
         👤 <?= e($_SESSION['user']['name']) ?><br>
         <span style="color:#FF9966;"><?= e($_SESSION['user']['role']) ?></span> ·
